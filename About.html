@@ -1,216 +1,705 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<h1>WELCOM TO CHARACTER WORLD</h1>
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>CHARACTER WORLDs</title>
+    <title>About Us | Character World</title>
 
-<style>
-  
-  body {
-    margin: 0;
-    background: black;
-    color: white;
-    overflow-x: hidden;
-}
+    <meta name="description" content="Discover Character World, a creative world of 3D game characters and game houses.">
 
-#matrix {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-}
+    <style>
 
-.content {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    padding: 100px 20px;
-}
-  
-body{
-    background:black;
-    color:#00ff00;
-    font-family:monospace;
-    padding:20px;
-}
-  .profile{
-    width:300px;
-    height:250px;
-    border-radius:10%;
-    object-fit:cover;
-    
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-.game{
-    width:300px;
-    height:250px;
-    border-radius:10%;
-    object-fit:cover;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-.ThinkPad_T14-3{
-  width:300px;
-  height:250px;
-  border-radius:10%;
-  object-fit:cover;
-}
-.container{
-    border:2px solid #00ff00;
-    padding:40px;
-    border-radius:10px;
-}
+        body {
+            background: #050d1b;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
 
-h1{
-    text-align:center;
-}
-a{
-    margin-top:15px;
-    color:lime;
-    border:none;
-    padding:12px 20px;
-    margin-top:15px;
-    cursor:pointer;
-    font-weight:bold;
+        /* MATRIX BACKGROUND */
 
-}
-.command{
-    background:#111;
-    padding:10px;
-    margin-top:10px;
-    border-left:4px solid lime;
-}
+        #matrix {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.22;
+            pointer-events: none;
+        }
 
-button{
-    margin-top:15px;
-    background:lime;
-    border:none;
-    padding:12px 20px;
-    margin-top:15px;
-    cursor:pointer;
-    font-weight:bold;
-}
+        /* NAVBAR */
 
-button:hover{
-    background:#00cc00;
-    transform:scale(1.05);
-}
-table {
-    width: 90%;
-    margin: 40px auto;
-    border-collapse: collapse;
-}
+        .navbar {
+            width: 100%;
+            min-height: 85px;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 13, 27, 0.95);
+            border-bottom: 1px solid rgba(0, 191, 255, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
 
-th, td {
-    border: 1px solid lime;
-    padding: 5px;
-    text-align: center;
-}
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
 
-th {
-    background: green;
-    color: white;
-}
+        .logo span {
+            color: #00c8ff;
+        }
 
-td {
-    background: black;
-    color: lime;
-}
-  
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
 
-</style>
+        nav a {
+            color: #c8d6e8;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #00c8ff;
+        }
+
+        .menu-btn {
+            display: none;
+            color: #00c8ff;
+            background: transparent;
+            border: 1px solid #00c8ff;
+            padding: 7px 12px;
+            font-size: 23px;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 480px;
+            padding: 100px 8% 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .small-title {
+            color: #00d8a0;
+            letter-spacing: 6px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 8vw, 85px);
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 span {
+            color: #00c8ff;
+            text-shadow: 0 0 25px rgba(0, 200, 255, 0.3);
+        }
+
+        .hero p {
+            color: #a9bad0;
+            font-size: 18px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* SECTION */
+
+        .section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            font-size: 34px;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        .section-title span {
+            color: #00c8ff;
+        }
+
+        .section-text {
+            color: #a9bad0;
+            font-size: 17px;
+            max-width: 850px;
+        }
+
+        /* ABOUT CARD */
+
+        .about-box {
+            background: rgba(13, 29, 53, 0.85);
+            border: 1px solid rgba(0, 200, 255, 0.25);
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        /* FEATURE CARDS */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 35px;
+        }
+
+        .feature-card {
+            background: rgba(13, 29, 53, 0.9);
+            border: 1px solid rgba(0, 200, 255, 0.22);
+            border-radius: 14px;
+            padding: 30px 22px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            border-color: #00c8ff;
+            box-shadow: 0 10px 30px rgba(0, 200, 255, 0.12);
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #00c8ff;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #a9bad0;
+            font-size: 15px;
+        }
+
+        /* MISSION */
+
+        .mission {
+            text-align: center;
+            background: rgba(0, 200, 255, 0.05);
+            border-top: 1px solid rgba(0, 200, 255, 0.15);
+            border-bottom: 1px solid rgba(0, 200, 255, 0.15);
+        }
+
+        .mission p {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        /* BUTTONS */
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #00bfff;
+            color: #03101e;
+        }
+
+        .btn-secondary {
+            border: 1px solid #00bfff;
+            color: #00c8ff;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 191, 255, 0.2);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 35px 15px;
+            background: #030914;
+            border-top: 1px solid rgba(0, 200, 255, 0.2);
+        }
+
+        footer p {
+            color: #8093aa;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #00c8ff;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                min-height: 75px;
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 20px;
+                letter-spacing: 2px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: #071426;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+                padding: 10px 6% 20px;
+                border-bottom: 1px solid #00bfff;
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            nav a {
+                display: block;
+                width: 100%;
+                padding: 13px 0;
+                border-bottom: 1px solid rgba(255,255,255,0.07);
+            }
+
+            .hero {
+                min-height: 400px;
+                padding: 80px 6%;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 55px 6%;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .about-box {
+                padding: 25px 20px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+
+    </style>
 
 </head>
 
-
 <body>
 
-  <h1>About us</h1>
+    <canvas id="matrix"></canvas>
 
-  <canvas id="matrix"></canvas>
+    <!-- NAVBAR -->
 
-<div class="content">
-    <p>my website💻</p>
-    <h1>"Personality World"is a website featuring a wide variety of character models and modern houses that you can download for free.</h1>
-</div>
-<script>
-const canvas = document.getElementById("matrix");
-const ctx = canvas.getContext("2d");
+    <header class="navbar">
 
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+        <a href="index.html" class="logo">
+            CHARACTER<span>WORLD</span>
+        </a>
 
-const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&";
-const fontSize = 16;
+        <button class="menu-btn"
+                id="menuBtn"
+                aria-label="Open navigation"
+                aria-expanded="false">
+            ☰
+        </button>
 
-let columns = Math.floor(canvas.width / fontSize);
-let drops = [];
+        <nav id="navMenu">
 
-for (let i = 0; i < columns; i++) {
-    drops[i] = 1;
-}
+            <a href="index.html">Home</a>
 
-function drawMatrix() {
+            <a href="index.html#characters">Characters</a>
 
-    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+            <a href="houses.html">Houses</a>
 
-    ctx.fillStyle = "#00ff00";
-    ctx.font = fontSize + "px monospace";
+            <a href="About.html" class="active">About</a>
 
-    for (let i = 0; i < drops.length; i++) {
+        </nav>
 
-        const text =
-            letters[Math.floor(Math.random() * letters.length)];
+    </header>
 
-        ctx.fillText(
-            text,
-            i * fontSize,
-            drops[i] * fontSize
-        );
 
-        if (drops[i] * fontSize > canvas.height &&
-            Math.random() > 0.975) {
+    <!-- HERO SECTION -->
 
-            drops[i] = 0;
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="small-title">
+                WELCOME TO OUR WORLD
+            </div>
+
+            <h1>
+                ABOUT
+                <span>CHARACTER</span>
+                WORLD
+            </h1>
+
+            <p>
+                A creative world for game characters,
+                3D assets and digital imagination.
+                Discover new ideas and explore the
+                world of game development.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT US -->
+
+    <section class="section">
+
+        <div class="about-box">
+
+            <h2 class="section-title">
+                Who Are <span>We?</span>
+            </h2>
+
+            <p class="section-text">
+
+                Character World is a creative platform
+                dedicated to exploring 3D game assets.
+
+                Our website brings together game
+                characters, 3D houses and digital
+                creations in one place.
+
+                We aim to make discovering game assets
+                simple, enjoyable and inspiring for
+                everyone interested in game development.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHAT WE OFFER -->
+
+    <section class="section">
+
+        <h2 class="section-title">
+            What We <span>Offer</span>
+        </h2>
+
+        <div class="features">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">⚔️</div>
+
+                <h3>3D Characters</h3>
+
+                <p>
+                    Explore different game characters
+                    and discover creative designs
+                    for your projects.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🏠</div>
+
+                <h3>3D Houses</h3>
+
+                <p>
+                    Discover 3D house models and
+                    architectural ideas for game
+                    environments.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">💻</div>
+
+                <h3>Creative Ideas</h3>
+
+                <p>
+                    Explore digital creations and
+                    find inspiration for your next
+                    game development project.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR MISSION -->
+
+    <section class="section mission">
+
+        <h2 class="section-title">
+            Our <span>Mission</span>
+        </h2>
+
+        <p class="section-text">
+
+            Our mission is to build a creative space
+            where game assets and imagination come
+            together.
+
+            We want Character World to grow into a
+            useful destination for people who love
+            games, digital art and 3D design.
+
+        </p>
+
+    </section>
+
+
+    <!-- EXPLORE -->
+
+    <section class="section" style="text-align:center;">
+
+        <h2 class="section-title">
+            Explore Our <span>World</span>
+        </h2>
+
+        <p class="section-text" style="margin:auto;">
+
+            Start exploring our collection
+            and discover something new.
+
+        </p>
+
+        <div class="buttons">
+
+            <a href="index.html#characters"
+               class="btn btn-primary">
+                Explore Characters
+            </a>
+
+            <a href="houses.html"
+               class="btn btn-secondary">
+                Explore Houses
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 <span>Character World</span>.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Explore. Create. Imagine.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MOBILE MENU
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navMenu = document.getElementById("navMenu");
+
+        menuBtn.addEventListener("click", function () {
+
+            const isOpen = navMenu.classList.toggle("open");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+        // CLOSE MENU AFTER CLICK
+
+        navMenu.querySelectorAll("a").forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navMenu.classList.remove("open");
+
+                menuBtn.setAttribute("aria-expanded", "false");
+
+                menuBtn.textContent = "☰";
+
+            });
+
+        });
+
+
+        // MATRIX ANIMATION
+
+        const canvas = document.getElementById("matrix");
+        const ctx = canvas.getContext("2d");
+
+        const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const fontSize = 15;
+
+        let drops = [];
+        let columns = 0;
+        let animationFrame;
+
+        function resizeCanvas() {
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            columns = Math.ceil(canvas.width / fontSize);
+
+            drops = Array(columns).fill(1);
+
         }
 
-        drops[i]++;
-    }
-}
+        function drawMatrix() {
 
-setInterval(drawMatrix, 35);
+            ctx.fillStyle = "rgba(5, 13, 27, 0.12)";
 
-window.addEventListener("resize", () => {
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+            ctx.font = fontSize + "px monospace";
 
-    columns = Math.floor(canvas.width / fontSize);
+            for (let i = 0; i < drops.length; i++) {
 
-    drops = [];
+                const char = letters[
+                    Math.floor(Math.random() * letters.length)
+                ];
 
-    for (let i = 0; i < columns; i++) {
-        drops[i] = 1;
-    }
-});
-</script>
-</body>
+                ctx.fillStyle = i % 4 === 0
+                    ? "#00c8ff"
+                    : "#00d890";
 
-<body>
+                ctx.fillText(
+                    char,
+                    i * fontSize,
+                    drops[i] * fontSize
+                );
 
-<div class="container">
-  <h1>characters 3D</h1>
-  <a href="index.html">characters</a>
-  <h1>houses 3D</h1>
-  <a href="houses.html">houses</a>
+                if (
+                    drops[i] * fontSize > canvas.height &&
+                    Math.random() > 0.975
+                ) {
 
-</div>
+                    drops[i] = 0;
+
+                }
+
+                drops[i]++;
+
+            }
+
+            animationFrame = requestAnimationFrame(drawMatrix);
+
+        }
+
+        resizeCanvas();
+
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            drawMatrix();
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+
+    </script>
 
 </body>
 
 </html>
+
